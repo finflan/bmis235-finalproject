@@ -10,23 +10,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f9fa;
-    --ink: #1d2b3a;
-    --muted: #4f6272;
-    --teal: #1f7a78;
-    --sun: #f4b942;
-    --tint: #e2eeee;
-    --line: #cddcdc;
+    --bg: #fffaf2;
+    --ink: #26324b;
+    --muted: #59657b;
+    --teal: #087f8c;
+    --sun: #ffbd59;
+    --coral: #f27b68;
+    --lavender: #9b86df;
+    --tint: #e9f6f2;
+    --line: #dce5e3;
+    --pink-tint: #fff0ed;
+    --blue-tint: #edf2ff;
+    --purple-tint: #f2efff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #12202b;
-      --ink: #eaf1f3;
-      --muted: #a9bcc6;
-      --teal: #6fd0cb;
-      --sun: #f4b942;
-      --tint: #1b3140;
-      --line: #2c4556;
+      --bg: #172334;
+      --ink: #f4f1ff;
+      --muted: #c0c8d8;
+      --teal: #65d0ca;
+      --sun: #ffd078;
+      --coral: #ff9b88;
+      --lavender: #b9a8ff;
+      --tint: #203b40;
+      --line: #35475a;
+      --pink-tint: #3c2c38;
+      --blue-tint: #27364e;
+      --purple-tint: #342e4c;
     }
   }
   * { box-sizing: border-box; }
@@ -47,42 +57,56 @@
   }
   header { padding: 1.5rem 0; }
   header .wrap { display: flex; justify-content: space-between; align-items: center; }
-  .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.25rem; }
+  .brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--teal); }
   nav a { color: var(--muted); text-decoration: none; margin-left: 1.5rem; }
-  nav a:hover, nav a:focus-visible { color: var(--teal); text-decoration: underline; }
+  nav a:hover, nav a:focus-visible { color: var(--coral); text-decoration: underline; }
 
   .hero { padding: 3rem 0 4rem; display: grid; gap: 3rem; grid-template-columns: 1.1fr 1fr; align-items: center; }
   .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; }
   .hero p { color: var(--muted); max-width: 34rem; margin: 1.25rem 0 2rem; }
   .btn {
     display: inline-block; background: var(--teal); color: #fff; text-decoration: none;
-    padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600;
+    padding: .8rem 1.4rem; border-radius: 999px; font-weight: 700;
+    box-shadow: 0 5px 0 rgba(8, 127, 140, .16);
+    transition: transform .18s ease, filter .18s ease;
   }
-  @media (prefers-color-scheme: dark) { .btn { color: #0d1a22; } }
-  .btn:hover { filter: brightness(1.08); }
+  @media (prefers-color-scheme: dark) { .btn { color: #10242c; } }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
   :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
 
-  .log { background: var(--tint); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; }
-  .log h2 { font-size: 1rem; color: var(--muted); font-weight: 500; margin-bottom: 1rem; }
+  .log { background: var(--purple-tint); border: 1px solid var(--line); border-radius: 20px; padding: 1.5rem; box-shadow: 0 12px 30px rgba(38, 50, 75, .07); }
+  .log h2 { font-size: 1rem; color: var(--lavender); font-weight: 700; margin-bottom: 1rem; }
   .log ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
   .log li {
     display: flex; gap: .75rem; align-items: flex-start;
-    background: var(--bg); border-radius: 10px; padding: .75rem 1rem;
+    background: var(--bg); border-radius: 12px; padding: .75rem 1rem;
   }
+  .log li:nth-child(2) { background: var(--pink-tint); }
+  .log li:nth-child(3) { background: var(--tint); }
   .log li::before {
-    content: ""; flex: none; width: 1.1rem; height: 1.1rem; margin-top: .3rem;
-    border-radius: 50%; background: var(--sun);
+    content: "✓"; flex: none; display: grid; place-items: center;
+    width: 1.35rem; height: 1.35rem; margin-top: .15rem;
+    border-radius: 50%; background: var(--sun); color: #49351a;
+    font-size: .85rem; font-weight: 700;
   }
+  .log li:nth-child(2)::before { background: var(--coral); color: #fff; }
+  .log li:nth-child(3)::before { background: var(--teal); color: #fff; }
 
   section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
   section h2 { font-size: 1.75rem; margin-bottom: 1rem; }
   .lead { color: var(--muted); max-width: 40rem; }
+  #problem .wrap { background: var(--pink-tint); border-radius: 20px; padding: 2rem; }
+  #problem h2 { color: var(--coral); }
+  #how .wrap { background: var(--tint); border-radius: 20px; padding: 2rem; }
+  #how h2 { color: var(--teal); }
   .steps { display: grid; gap: 1.5rem; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; padding: 0; list-style: none; counter-reset: s; }
   .steps li { counter-increment: s; }
   .steps li::before {
-    content: counter(s); display: grid; place-items: center; width: 2rem; height: 2rem;
-    border-radius: 50%; background: var(--teal); color: var(--bg); font-weight: 700; margin-bottom: .75rem;
+    content: counter(s); display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+    border-radius: 12px; background: var(--teal); color: #fff; font-weight: 700; margin-bottom: .75rem;
   }
+  .steps li:nth-child(2)::before { background: var(--coral); }
+  .steps li:nth-child(3)::before { background: var(--lavender); }
   .steps h3 { font-size: 1.15rem; margin-bottom: .35rem; }
   .steps p { margin: 0; color: var(--muted); }
 
@@ -91,8 +115,12 @@
   @media (max-width: 720px) {
     .hero, .steps { grid-template-columns: 1fr; }
     nav a:first-child { margin-left: 0; }
+    #problem .wrap, #how .wrap { padding: 1.5rem; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
 </style>
 </head>
 <body>
