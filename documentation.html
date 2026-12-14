@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepare IEP documentation | BrightSteps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="tool.html"><img src="logo.svg" alt=""><span>Bright<em>Steps</em></span></a><nav><a href="tool.html">Home</a><a href="log.html">Daily log</a><a href="iep.html">IEP preview</a><a href="documentation.html" aria-current="page">Documentation</a></nav></div></header>
+<main class="wrap">
+<div class="page-intro"><div class="eyebrow">Step 3 · Prepare supporting information</div><h1>Prepare IEP Documentation</h1><p class="muted">Turn the daily observations you've recorded into a reviewable progress summary for IEP team conversations.</p></div>
+<div class="notice">This is a supporting classroom summary for a project prototype—not an official IEP, district submission, or replacement for required forms. Review and verify all information with the appropriate educational team. Use fictional data in this demo; do not enter identifiable student information.</div>
+<div class="form-actions no-print" style="margin:0 0 18px"><a class="btn secondary" href="iep.html">← Back to IEP preview</a><button class="btn" id="printBtn" type="button">Print / Save as PDF</button></div>
+<article class="preview-card" id="report">
+<div class="eyebrow">BrightSteps · Supporting documentation</div><h1 style="font-size:2rem;margin:8px 0">Student Progress Summary</h1><p class="muted" id="period"></p>
+<h2>Observation overview</h2><p id="overview"></p>
+<div id="skills"></div>
+<h2>Patterns to review with the IEP team</h2><ul id="discussion"></ul>
+<h2>Teacher context and review notes</h2>
+<p class="hint">Add relevant context that helps explain the observations, such as the activity, setting, or supports used. Avoid including identifying information in this demonstration.</p>
+<div class="no-print"><textarea id="teacherNotes" placeholder="Add teacher context or review notes..." aria-label="Teacher context and review notes"></textarea></div>
+<div id="printedNotes" style="white-space:pre-wrap"></div>
+<h2>Possible next steps</h2><p id="nextSteps">Review the observations alongside baseline data, family input, evaluations, and the student's current goals. The IEP team determines whether goals, supports, or services should be revised.</p>
+<p class="hint">Prepared with BrightSteps. This summary is intended to support professional review and does not replace the district's approved IEP system or required documentation.</p>
+</article>
+</main>
+<footer><div class="wrap">BrightSteps · Supporting documentation requires professional review.</div></footer>
+<script>
+const KEY='brightsteps-observations';let wins=[];try{wins=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{wins=[]}
+const setText=(id,value)=>document.getElementById(id).textContent=value;
+if(!wins.length){
+ setText('period','No saved observations yet.');
+ setText('overview','No daily observations have been added. Return to the Daily log to record a few observations first.');
+ const empty=document.createElement('p');empty.className='empty';empty.textContent='Your observations will appear here once saved.';document.getElementById('skills').append(empty);
+ const li=document.createElement('li');li.textContent='Add observations across different days and skill areas to help the team review patterns.';document.getElementById('discussion').append(li);
+}else{
+ const dates=wins.map(w=>w.date).filter(Boolean).sort();
+ setText('period',dates.length?'Observation dates: '+dates[0]+' through '+dates[dates.length-1]:wins.length+' observations recorded');
+ setText('overview',wins.length+' observation'+(wins.length===1?'':'s')+' recorded across '+new Set(wins.map(w=>w.skill||'Other')).size+' skill area(s).');
+ const groups={};wins.forEach(w=>(groups[w.skill||'Other']??=[]).push(w));
+ Object.entries(groups).forEach(([skill,items])=>{
+  const section=document.createElement('section');section.style.padding='12px 0';
+  const h=document.createElement('h3');h.textContent=skill+' · '+items.length+' observation(s)';
+  const ul=document.createElement('ul');
+  items.forEach(w=>{const li=document.createElement('li');li.textContent=(w.date?w.date+': ':'')+(w.observation||'Observation not provided')+(w.support?' (Support: '+w.support+')':'');ul.append(li)});
+  section.append(h,ul);document.getElementById('skills').append(section);
+  const li=document.createElement('li');li.textContent='Review '+skill.toLowerCase()+' observations for consistency, independence, context, and supports that appear helpful.';document.getElementById('discussion').append(li);
+ });
+}
+const notes=document.getElementById('teacherNotes');
+notes.addEventListener('input',()=>{document.getElementById('printedNotes').textContent=notes.value?'Teacher notes: '+notes.value:''});
+document.getElementById('printBtn').addEventListener('click',()=>{document.getElementById('printedNotes').textContent=notes.value?'Teacher notes: '+notes.value:'';window.print()});
+</script>
+</body></html>
