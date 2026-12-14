@@ -15,3 +15,6 @@ The presentation home includes links to the live tool and the editable takeaways
 ## Demo note
 
 Use fictional information only. The prototype is not an official IEP system and does not replace professional review by the educational team and family.
+
+
+Cloudflare Pages serves this static site directly from the repository root; no build command is required.
